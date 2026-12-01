@@ -171,7 +171,7 @@
 
         <div class="game-actions">
           <a href="https://github.com/63zyMHblN/After_wave_site/releases/latest/download/afterwave_1.0.zip" class="btn-download" download>СКАЧАТЬ v1.0</a>
-          <a href="#" class="btn-ghost">ПАТЧ-НОТЫ</a>
+          <a href="#" class="btn-ghost" id="patchnotes-btn">ПАТЧ-НОТЫ</a>
         </div>
       </div>
     </article>
@@ -228,6 +228,13 @@
   <section id="updates" class="reveal">
     <h2>ОБНОВЛЕНИЯ</h2>
     <div class="update-entry">
+      <span class="version">v1.1</span>
+      <span class="date">2026-12-01</span>
+      <p>Обновлена графика. Переделан код зомби: орда движется и реагирует по-новому.
+         Добавлена веб-версия — игра запускается прямо в браузере, без скачивания.
+         Исправлены мелкие недочёты в коде.</p>
+    </div>
+    <div class="update-entry">
       <span class="version">v1.0</span>
       <span class="date">2026-11-15</span>
       <p>Первый релиз AFTER WAVE.</p>
@@ -261,6 +268,22 @@
 <footer>
   <p>© 2026 63zyMHblN Project</p>
 </footer>
+
+<!-- Модальное окно с патч-нотами -->
+<div id="patchnotes" class="pn-overlay" hidden>
+  <div class="pn-window">
+    <button class="pn-close" id="pn-close" aria-label="Закрыть">×</button>
+    <h2>ПАТЧ-НОТЫ</h2>
+    <p class="pn-version">AFTER WAVE // ОБНОВЛЕНИЕ v1.1 // 2026-12-01</p>
+    <ul>
+      <li><b>ОБНОВЛЕНА ГРАФИКА</b> — переделали визуальную составляющую: игра выглядит атмосфернее и аккуратнее.</li>
+      <li><b>ПЕРЕДЕЛАН КОД ЗОМБИ</b> — орда ведёт себя по-новому: зомби двигаются и реагируют иначе, выживать стало сложнее.</li>
+      <li><b>ВЕБ-ВЕРСИЯ</b> — теперь можно играть прямо в браузере. Без скачивания и установки.</li>
+      <li><b>ИСПРАВЛЕНИЯ</b> — починили мелкие недочёты в коде.</li>
+    </ul>
+    <p class="pn-note">// СИГНАЛ ВОССТАНОВЛЕН. ОРДА СТАЛА ЗЛЕЕ.</p>
+  </div>
+</div>
 
 <script src="grain.js"></script>
 <script>
@@ -328,6 +351,34 @@
     document.body.appendChild(dot);
     setTimeout(() => dot.remove(), 600);
   });
+
+  // === Патч-ноты: открытие/закрытие модального окна ===
+  (function () {
+    const btn = document.getElementById('patchnotes-btn');
+    const overlay = document.getElementById('patchnotes');
+    const closeBtn = document.getElementById('pn-close');
+
+    function open() {
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden'; // блокируем прокрутку страницы
+    }
+    function close() {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    btn.addEventListener('click', e => {
+      e.preventDefault(); // чтобы href="#" не прыгал в начало страницы
+      open();
+    });
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) close(); // клик мимо окна закрывает
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !overlay.hidden) close();
+    });
+  })();
 
   // === Карусель: автолистание, пауза при наведении и вне вкладки ===
   (function () {
