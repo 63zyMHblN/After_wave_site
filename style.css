@@ -117,13 +117,18 @@ h2 {
   padding: 12px 0;
   border-bottom: 1px solid #1d1516;
 }
+.update-entry p {
+  flex: 1;
+  line-height: 1.5;
+}
 .version {
   background: #2a0f0c;
   color: #d9331f;
   padding: 2px 10px;
   font-size: 0.85rem;
+  white-space: nowrap;
 }
-.date { color: #5a544d; font-size: 0.8rem; }
+.date { color: #5a544d; font-size: 0.8rem; white-space: nowrap; }
 
 /* Обратная связь */
 .feedback-note {
@@ -191,7 +196,9 @@ footer {
   padding: 32px;
   color: #5a544d;
   border-top: 1px solid #1d1516;
-}/* Трейлер */
+}
+
+/* Трейлер */
 .trailer {
   margin: 24px 0;
 }
@@ -243,6 +250,7 @@ footer {
   font-weight: bold;
   border-radius: 4px;
 }
+
 /* ===== АНИМАЦИИ И НОВЫЕ БЛОКИ ===== */
 
 /* Плавное появление при прокрутке */
@@ -360,4 +368,88 @@ body.flicker { animation: screen-flicker .4s linear; }
   from { transform: translateX(-25%); }
   to   { transform: translateX(75%); }
 }
+
+/* ===== ПАТЧ-НОТЫ: модальное окно ===== */
+.pn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 3, 4, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.pn-overlay[hidden] { display: none; }
+
+.pn-window {
+  position: relative;
+  background: #120d0e;
+  border: 1px solid #d9331f;
+  box-shadow: 0 0 60px rgba(217, 51, 31, 0.25);
+  max-width: 620px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 32px 36px;
+  font-family: 'Courier New', monospace;
+  animation: pn-appear 0.25s ease-out;
+}
+@keyframes pn-appear {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pn-window h2 {
+  border: none;
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 1.5rem;
+  letter-spacing: 5px;
+}
+.pn-version {
+  color: #8c867d;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1d1516;
+}
+.pn-window ul { list-style: none; padding: 0; }
+.pn-window li {
+  margin: 16px 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+.pn-window b {
+  color: #d9331f;
+  letter-spacing: 1px;
+}
+.pn-note {
+  margin-top: 24px;
+  color: #5a544d;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.pn-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #d9331f;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 10px;
+  transition: color 0.2s, transform 0.2s;
+}
+.pn-close:hover { color: #f04a33; transform: scale(1.15); }
+
+@media (max-width: 640px) {
+  .pn-window { padding: 24px 20px; }
+  .pn-window h2 { font-size: 1.2rem; }
+}
+
 
